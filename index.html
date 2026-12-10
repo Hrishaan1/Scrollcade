@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>Scrollcade</title>
+  <meta name="description" content="A scrollable arcade. Every panel is a small game." />
+  <meta name="theme-color" content="#0a0b0f" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Scrollcade" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="wordmark" aria-label="Scrollcade">scroll<span>cade</span></div>
+    <div class="bar-actions">
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9.5h3L12 5.5v13l-5-4H4z" />
+          <path class="sound-on" d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" />
+          <path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5" />
+        </svg>
+      </button>
+      <button id="addBtn" class="icon-btn" type="button" aria-label="Add a game">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="feed" class="feed" aria-label="Game feed"></main>
+
+  <div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="Game">
+    <div id="playerStage" class="player-stage"></div>
+    <div class="player-hud">
+      <div class="player-left">
+        <button id="closeBtn" class="icon-btn gc-btn" type="button" aria-label="Close game">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <button id="playerSoundBtn" class="icon-btn gc-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5h3L12 5.5v13l-5-4H4z" />
+            <path class="sound-on" d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" />
+            <path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
+      </div>
+      <div id="playerScore" class="score-pill" hidden>0</div>
+    </div>
+    <div id="playerMeta" class="player-meta" aria-hidden="true">
+      <h2 id="playerTitle"></h2>
+      <p id="playerHowto"></p>
+    </div>
+  </div>
+
+  <div id="sheetLayer" class="sheet-layer" hidden>
+    <div class="sheet-scrim" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle"></h2>
+      <p id="sheetText"></p>
+      <input id="sheetInput" type="text" hidden autocomplete="off" autocapitalize="words" />
+      <div id="sheetActions" class="sheet-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <input id="fileInput" type="file" accept=".html,.htm,.zip,text/html,application/zip" hidden />
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
