@@ -2,9 +2,10 @@ import nibble from './games/nibble.js';
 import flit from './games/flit.js';
 import brickline from './games/brickline.js';
 import dashline from './games/dashline.js';
+import stilt from './games/stilt.js';
 import { sfx } from './games/engine.js';
 
-const BUILTINS = [nibble, flit, brickline, dashline];
+const BUILTINS = [nibble, flit, brickline, dashline, stilt];
 
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_ZIP_BYTES = 15 * 1024 * 1024;
@@ -355,7 +356,7 @@ function teardownPlayer() {
   document.body.classList.remove('playing');
   player.style.pointerEvents = 'none';
   window.setTimeout(() => {
-    if (!state.playerOpen) player.hidden = true;
+    if (!state.playerOpen) parent.hidden = true;
   }, 200);
 }
 
