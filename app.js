@@ -356,7 +356,7 @@ function teardownPlayer() {
   document.body.classList.remove('playing');
   player.style.pointerEvents = 'none';
   window.setTimeout(() => {
-    if (!state.playerOpen) parent.hidden = true;
+    if (!state.playerOpen) player.hidden = true;
   }, 200);
 }
 
