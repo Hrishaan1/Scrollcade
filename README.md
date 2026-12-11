@@ -62,7 +62,8 @@ Scrollcade/
 │   ├── nibble.js     Snake-like
 │   ├── flit.js       Flappy-like
 │   ├── brickline.js  Breakout-like
-│   └── dashline.js   one-input endless runner
+│   ├── dashline.js   one-input endless runner
+│   └── stilt.js      stack blocks under you to clear obstacles
 └── README.md
 ```
 
@@ -71,6 +72,6 @@ Scrollcade/
 - The feed is silent. Opening a game turns sound on the first time; the speaker
   button mutes it again, and the choice is remembered.
 - Demos stop when the system asks for reduced motion.
-- The service worker caches the shell and the four games. It uses network first and
+- The service worker caches the shell and the five games. It uses network first and
   falls back to cache when offline. A new version shows a **Reload** prompt.
 - Nothing leaves the device. There is no analytics, account or backend.

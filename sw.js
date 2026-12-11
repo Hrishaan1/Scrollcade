@@ -1,6 +1,6 @@
 /* Scrollcade service worker — network first, cached shell offline. */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `scrollcade-${VERSION}`;
 
 const SHELL = [
@@ -18,6 +18,7 @@ const SHELL = [
   './games/flit.js',
   './games/brickline.js',
   './games/dashline.js',
+  './games/stilt.js',
 ];
 
 self.addEventListener('install', (event) => {
